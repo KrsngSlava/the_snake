@@ -6,7 +6,7 @@ import os
 
 import pygame
 
-# --- Константы поля ---
+# Константы поля
 SCREEN_WIDTH, SCREEN_HEIGHT = 640, 480
 GRID_SIZE = 20
 GRID_WIDTH = SCREEN_WIDTH // GRID_SIZE
@@ -40,7 +40,8 @@ SPEED = 20
 # Файл сохранения рекорда
 RECORD_FILE = 'snake_record.json'
 
-# Словарь допустимых поворотов: (клавиша, текущее_направление) → новое_направление
+# Словарь допустимых поворотов:
+# (клавиша, текущее_направление) → новое_направление
 # Только повороты на 90°, разворот на 180° запрещён
 KEY_DIRECTION_MAP = {
     (pygame.K_UP, LEFT): UP,
@@ -69,7 +70,6 @@ class GameObject:
 
     def draw(self):
         """Абстрактный метод отрисовки — переопределяется в наследниках."""
-        pass
 
     def draw_cell(self, position, color):
         """Отрисовывает одну ячейку заданного цвета с рамкой."""
@@ -105,11 +105,13 @@ class Snake(GameObject):
     def __init__(self):
         """Создаёт зелёную змейку в центре экрана."""
         self.body_color = SNAKE_COLOR
-        super().__init__(position=CENTER_POSITION, body_color=self.body_color)
+        super().__init__(
+            position=CENTER_POSITION, body_color=self.body_color
+        )
         self.reset()
 
     def reset(self):
-        """Сбрасывает змейку к начальному состоянию (длина 1, центр, случайное направление)."""
+        """Сбрасывает змейку к начальному состоянию."""
         self.length = 1
         self.positions = [CENTER_POSITION]
         self.position = CENTER_POSITION
@@ -124,11 +126,11 @@ class Snake(GameObject):
             self.next_direction = None
 
     def get_head_position(self):
-        """Возвращает координаты головы (первый элемент списка positions)."""
+        """Возвращает координаты головы (первый элемент списка)."""
         return self.positions[0]
 
     def move(self):
-        """Двигает змейку на одну клетку. Проход сквозь стены — через оператор %."""
+        """Двигает змейку на одну клетку. Проход сквозь стены — через %."""
         head = self.get_head_position()
         dx, dy = self.direction
         new_head = (
@@ -162,7 +164,6 @@ def handle_keys(game_object):
             if event.key == pygame.K_ESCAPE:
                 pygame.quit()
                 raise SystemExit
-            # Поиск нового направления в словаре (O(1))
             new_direction = KEY_DIRECTION_MAP.get(
                 (event.key, game_object.direction),
                 game_object.direction
@@ -208,7 +209,6 @@ def main():
         snake.update_direction()
         snake.move()
 
-        # Проверка поедания яблока
         if snake.get_head_position() == apple.position:
             snake.length += 1
             if snake.length > record:
@@ -216,12 +216,11 @@ def main():
                 save_record(record)
             apple.randomize_position(snake.positions)
 
-        # Обновление заголовка окна
         pygame.display.set_caption(
-            f'Змейка | Рекорд: {record} | Текущий размер: {snake.length}'
+            f'Змейка | Рекорд: {record} | '
+            f'Текущий размер: {snake.length}'
         )
 
-        # Очистка экрана и отрисовка
         screen.fill(BOARD_BACKGROUND_COLOR)
         snake.draw()
         apple.draw()
