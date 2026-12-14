@@ -12,7 +12,7 @@ GRID_SIZE = 20
 GRID_WIDTH = SCREEN_WIDTH // GRID_SIZE
 GRID_HEIGHT = SCREEN_HEIGHT // GRID_SIZE
 
-# Центр экрана (вычисляется один раз)
+# Центр экрана 
 CENTER_POSITION = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
 
 # Все ячейки поля для быстрой генерации свободного яблока
@@ -22,25 +22,25 @@ ALL_CELLS = {
     for y in range(GRID_HEIGHT)
 }
 
-# Направления движения (dx, dy)
+# Направления движения
 UP = (0, -1)
 DOWN = (0, 1)
 LEFT = (-1, 0)
 RIGHT = (1, 0)
 
-# Цвета (RGB)
+# Цвета 
 BOARD_BACKGROUND_COLOR = (0, 0, 0)
 BORDER_COLOR = (93, 216, 228)
 APPLE_COLOR = (255, 0, 0)
 SNAKE_COLOR = (0, 255, 0)
 
-# Скорость игры (FPS)
+# Скорость игры 
 SPEED = 20
 
 # Файл сохранения рекорда
 RECORD_FILE = 'snake_record.json'
 
-# Словарь допустимых поворотов (клавиша, направление) -> новое направление
+# Словарь допустимых поворотов
 # Разворот на 180 градусов запрещён
 KEY_DIRECTION_MAP = {
     (pygame.K_UP, LEFT): UP,
@@ -192,7 +192,7 @@ def save_record(record):
 
 
 def main():
-    """Основной игровой цикл: ввод, обновление, отрисовка."""
+    """Основной игровой цикл"""
     pygame.init()
 
     snake = Snake()
