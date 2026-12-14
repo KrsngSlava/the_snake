@@ -12,10 +12,10 @@ GRID_SIZE = 20
 GRID_WIDTH = SCREEN_WIDTH // GRID_SIZE
 GRID_HEIGHT = SCREEN_HEIGHT // GRID_SIZE
 
-# Центр экрана 
+# Центр экрана
 CENTER_POSITION = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
 
-# Все ячейки поля для быстрой генерации свободного яблока
+# Все ячейки поля
 ALL_CELLS = {
     (x * GRID_SIZE, y * GRID_SIZE)
     for x in range(GRID_WIDTH)
@@ -28,20 +28,19 @@ DOWN = (0, 1)
 LEFT = (-1, 0)
 RIGHT = (1, 0)
 
-# Цвета 
+# Цвета
 BOARD_BACKGROUND_COLOR = (0, 0, 0)
 BORDER_COLOR = (93, 216, 228)
 APPLE_COLOR = (255, 0, 0)
 SNAKE_COLOR = (0, 255, 0)
 
-# Скорость игры 
+# Скорость игры
 SPEED = 20
 
 # Файл сохранения рекорда
 RECORD_FILE = 'snake_record.json'
 
 # Словарь допустимых поворотов
-# Разворот на 180 градусов запрещён
 KEY_DIRECTION_MAP = {
     (pygame.K_UP, LEFT): UP,
     (pygame.K_UP, RIGHT): UP,
@@ -68,7 +67,7 @@ class GameObject:
         self.body_color = body_color
 
     def draw(self):
-        """Абстрактный метод отрисовки — переопределяется в наследниках."""
+        """Абстрактный метод отрисовки."""
 
     def draw_cell(self, position, color):
         """Отрисовывает одну ячейку заданного цвета с рамкой."""
@@ -136,8 +135,6 @@ class Snake(GameObject):
             (head[0] + dx * GRID_SIZE) % SCREEN_WIDTH,
             (head[1] + dy * GRID_SIZE) % SCREEN_HEIGHT
         )
-
-        # Самоукус возможен только у змейки длиной больше трёх
         if self.length > 3 and new_head in self.positions:
             self.reset()
         else:
@@ -172,7 +169,7 @@ def handle_keys(game_object):
 
 
 def load_record():
-    """Загружает рекорд из JSON-файла. Возвращает 1, если файла нет."""
+    """Загружает рекорд из JSON-файла."""
     if os.path.exists(RECORD_FILE):
         try:
             with open(RECORD_FILE, 'r', encoding='utf-8') as file:
@@ -192,34 +189,27 @@ def save_record(record):
 
 
 def main():
-    """Основной игровой цикл"""
+    """Основной игровой цикл."""
     pygame.init()
-
     snake = Snake()
     apple = Apple()
     apple.randomize_position(snake.positions)
-
     record = load_record()
-
     while True:
         clock.tick(SPEED)
-
         handle_keys(snake)
         snake.update_direction()
         snake.move()
-
         if snake.get_head_position() == apple.position:
             snake.length += 1
             if snake.length > record:
                 record = snake.length
                 save_record(record)
             apple.randomize_position(snake.positions)
-
         pygame.display.set_caption(
             f'Змейка | Рекорд: {record} | '
             f'Текущий размер: {snake.length}'
         )
-
         screen.fill(BOARD_BACKGROUND_COLOR)
         snake.draw()
         apple.draw()
