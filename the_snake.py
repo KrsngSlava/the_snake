@@ -1,3 +1,5 @@
+"""Модуль the_snake.py — реализация игры «Змейка» на Pygame."""
+
 import json
 import os
 from random import choice
