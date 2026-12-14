@@ -1,8 +1,6 @@
-"""Модуль the_snake.py — реализация игры «Змейка» на Pygame."""
-
-from random import choice
 import json
 import os
+from random import choice
 
 import pygame
 
@@ -15,7 +13,7 @@ GRID_HEIGHT = SCREEN_HEIGHT // GRID_SIZE
 # Центр экрана (вычисляется один раз)
 CENTER_POSITION = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
 
-# Все ячейки поля — для быстрой генерации свободного яблока
+# Все ячейки поля для быстрой генерации свободного яблока
 ALL_CELLS = {
     (x * GRID_SIZE, y * GRID_SIZE)
     for x in range(GRID_WIDTH)
@@ -40,9 +38,8 @@ SPEED = 20
 # Файл сохранения рекорда
 RECORD_FILE = 'snake_record.json'
 
-# Словарь допустимых поворотов:
-# (клавиша, текущее_направление) → новое_направление
-# Только повороты на 90°, разворот на 180° запрещён
+# Словарь допустимых поворотов (клавиша, направление) -> новое направление
+# Разворот на 180 градусов запрещён
 KEY_DIRECTION_MAP = {
     (pygame.K_UP, LEFT): UP,
     (pygame.K_UP, RIGHT): UP,
@@ -138,7 +135,7 @@ class Snake(GameObject):
             (head[1] + dy * GRID_SIZE) % SCREEN_HEIGHT
         )
 
-        # Самоукус возможен только у змейки длиной > 3
+        # Самоукус возможен только у змейки длиной больше трёх
         if self.length > 3 and new_head in self.positions:
             self.reset()
         else:
@@ -193,7 +190,7 @@ def save_record(record):
 
 
 def main():
-    """Основной игровой цикл: ввод → обновление → отрисовка."""
+    """Основной игровой цикл: ввод, обновление, отрисовка."""
     pygame.init()
 
     snake = Snake()
