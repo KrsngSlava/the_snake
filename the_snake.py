@@ -28,7 +28,6 @@ DOWN = (0, 1)
 LEFT = (-1, 0)
 RIGHT = (1, 0)
 
-# Цвета (RGB)
 BOARD_BACKGROUND_COLOR = (0, 0, 0)
 BORDER_COLOR = (93, 216, 228)
 APPLE_COLOR = (255, 0, 0)
@@ -228,4 +227,5 @@ def main():
 
 if __name__ == '__main__':
     main()
+
     
