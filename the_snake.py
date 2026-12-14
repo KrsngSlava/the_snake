@@ -120,17 +120,17 @@ class Snake(GameObject):
         self.last = None
 
     def update_direction(self):
-        """Применяет отложенное направление (next_direction → direction)."""
+        """Применяет отложенное направление."""
         if self.next_direction:
             self.direction = self.next_direction
             self.next_direction = None
 
     def get_head_position(self):
-        """Возвращает координаты головы (первый элемент списка)."""
+        """Возвращает координаты головы."""
         return self.positions[0]
 
     def move(self):
-        """Двигает змейку на одну клетку. Проход сквозь стены — через %."""
+        """Двигает змейку. Проход сквозь стены — через оператор %."""
         head = self.get_head_position()
         dx, dy = self.direction
         new_head = (
@@ -155,7 +155,7 @@ class Snake(GameObject):
 
 
 def handle_keys(game_object):
-    """Обрабатывает события клавиатуры: ESC — выход, стрелки — поворот."""
+    """Обрабатывает клавиатуру: ESC — выход, стрелки — поворот."""
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
